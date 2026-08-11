@@ -1,0 +1,61 @@
+<wxs module="tools" src="./tools.wxs" />
+<view class="page"> 
+    <view class="header"> 
+        <text class="title">用户画像问卷</text> 
+    </view>
+
+
+      <block wx:for="{{questions}}" wx:for-item="q" wx:for-index="qIdx" wx:key="id">
+         <view class="card"> 
+         <view class="q-head"> 
+         <view class="q-no">{{qIdx + 1}}</view> 
+         <view class="q-title">{{q.title}}</view>
+         </view>
+<!-- 单选题 --> 
+        <view wx:if="{{q.type === 'single'}}" class="options {{q.layout === 'row' ? 'row' : 'col'}}"> 
+        <block wx:for="{{q.options}}" wx:for-item="opt" wx:key="value">
+         <view class="option {{answers[q.id] === opt.value ? 'checked' : ''}}" 
+                data-qid="{{q.id}}" data-value="{{opt.value}}" bindtap="onSingleTap">
+          <view class="dot {{answers[q.id] === opt.value ? 'checked' : ''}}"></view> 
+          <text class="label">{{opt.label}}</text> 
+          </view> 
+        </block>
+     </view>
+     
+<!-- 多选题 -->     
+      <view wx:if="{{q.type === 'multi'}}" class="options {{q.layout === 'row' ? 'row' : 'col'}}"> 
+        <block wx:for="{{q.options}}" wx:for-item="opt" wx:key="value"> 
+        <view class="option {{ tools.has(answers[q.id], opt.value) ? 'checked' : ''}}" 
+             data-qid="{{q.id}}" data-value="{{opt.value}}" bindtap="onMultiTap">
+             <view class="checkbox {{ tools.has(answers[q.id], opt.value) ? 'checked' : ''}}"></view>
+             <text class="label">{{opt.label}}</text>
+           <text class="badge" wx:if="{{opt.isAll}}">点击全选</text>
+            </view> 
+        </block>
+     </view> 
+    </view> 
+        </block>
+
+  <!-- 动态子类打分题 -->
+  <block wx:for="{{subQuestions}}" wx:key="id" wx:for-index="idx">
+    <view class="card">
+      <view class="q-head">
+        <view class="q-no">{{idx+6}}</view>
+        <view class="q-title">{{item.title}}</view>
+      </view>
+      <block wx:for="{{item.options}}" wx:key="value" wx:for-item="opt" wx:for-index="i">
+        <view style="margin:8rpx 0">
+          <text>{{opt.label}}</text>
+          <slider min="0" max="10" step="1" show-value
+                  data-qid="{{item.id}}" data-idx="{{i}}" bindchange="onRatingChange" />
+        </view>
+      </block>
+    </view>
+  </block>
+
+
+  <!-- 底部 -->
+  <view class="footer">
+    <button class="submit" bindtap="onSubmit" style="height: 82rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">提交问卷</button>
+  </view>
+</view>

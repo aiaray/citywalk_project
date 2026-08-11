@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+1/
+
+# Secrets and local settings
+.env
+*.key
+project.private.config.json
+
+# Generated data and large local assets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.safetensors
+*.pkl
+*.mp4
+*.zip
+
+# Office temp files
+~$*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

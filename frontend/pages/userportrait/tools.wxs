@@ -1,0 +1,12 @@
+var tools = {
+    // 判断多选答案里是否包含某个值（避免使用 .indexOf 触发 WXML 解析异常）
+    has: function (arr, v) {
+      if (!arr || !arr.length) return false;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] === v) return true;
+      }
+      return false;
+    }
+  };
+  module.exports = tools;
+  

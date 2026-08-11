@@ -1,0 +1,15 @@
+<!--components/color/color.wxml-->
+
+<view style="background-color: rgb({{FullColor}})" class="colorBox">颜色值：{{FullColor}}</view>
+
+<view style="display: flex; justify-content: center; gap: 10px; margin: 10px 0;">
+    <button size="mini" type="default" bindtap="plusR">plus R</button>
+    <button size="mini" type="primary" bindtap="plusG">plus G</button>
+    <button size="mini" type="warn" bindtap="plusB">plus B</button>
+</view>
+
+<view style="display: flex; justify-content: center; gap: 10px; margin: 10px 0;">
+    <button size="mini" type="default" bindtap="reduceR">reduce R</button>
+    <button size="mini" type="primary" bindtap="reduceG">reduce G</button>
+    <button size="mini" type="warn" bindtap="reduceB">reduce B</button>
+</view>

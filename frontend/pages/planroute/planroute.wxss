@@ -1,0 +1,55 @@
+/* pages/index/index.wxss */
+.page { position: relative; width: 100%; height: 100vh; background: #f7f7f7; }
+
+/* 顶部条 */
+.topbar {
+  position: fixed; top: 20rpx; left: 24rpx; right: 24rpx;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 1600; background: rgba(255,255,255,0.96);
+  border-radius: 999rpx; padding: 8rpx 16rpx; box-shadow: 0 6rpx 16rpx rgba(0,0,0,0.06);
+}
+.text-dim { color: #666; margin-right: 8rpx;font-size: 28rpx; }
+.chip { background: #eef2ff; padding: 8rpx 12rpx; border-radius: 999rpx; color: #13227a; font-weight: 600; }
+
+/* 输入条 */
+.input-bar {
+  position: fixed; left: 24rpx; right: 24rpx;
+  min-height: 104rpx; display: flex; gap: 16rpx; align-items: center;
+  z-index: 1500; background: rgba(255,255,255,0.95); padding: 12rpx 16rpx;
+  border-radius: 56rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1); transition: bottom 0.12s linear;
+}
+.input { flex: 1; min-height: 80rpx; padding: 0 28rpx; border-radius: 40rpx; border: 2rpx solid #e6e6e6; font-size: 28rpx; background: #fff; }
+.btn { width: 190rpx; height: 80rpx; line-height: 50rpx; border-radius: 40rpx; background: #13227a; color: #fff; text-align: center; font-size: 28rpx; }
+
+/* 底部面板 */
+.bottom-panel {
+  position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
+  border-top-left-radius: 24rpx; border-top-right-radius: 24rpx;
+  box-shadow: 0 -8px 20px rgba(0,0,0,0.08); z-index: 1200;
+  display: flex; flex-direction: column; overflow: hidden; transition: height 0.12s linear;
+}
+.panel-header { padding: 16rpx 24rpx 0 24rpx; }
+.panel-handle { width: 92rpx; height: 12rpx; background: #e6e6e6; border-radius: 12rpx; margin: 16rpx auto 12rpx auto; }
+.route-header .title { font-size: 36rpx; font-weight: 600; }
+.route-header .meta { margin-top: 12rpx; font-size: 24rpx; color: #666; display: flex; gap: 24rpx; }
+
+/* panel 内容 */
+.panel-content { flex: 1; min-height: 0; padding: 16rpx 24rpx 24rpx 24rpx; background: #fff; }
+.constraints-card { padding: 20rpx; background: #f5f7fa; border-radius: 16rpx; margin-bottom: 20rpx; }
+.constraints-title { font-weight: 600; margin-bottom: 8rpx; }
+.constraints-row { display: flex; gap: 24rpx; font-size: 26rpx; color: #333; }
+.constraints-col { display:table-column; gap: 24rpx; font-size: 26rpx; color: #333; }
+
+.chat-section { margin-bottom: 16rpx; }
+.chat-row { display: flex; margin: 10rpx 0; }
+.chat-row.me { justify-content: flex-end; }
+.chat-row.assistant { justify-content: flex-start; }
+.bubble { max-width: 80%; padding: 14rpx 20rpx; border-radius: 16rpx; font-size: 26rpx; line-height: 40rpx; background: #f2f3f5; color: #333; }
+
+.poi-card { padding: 20rpx 24rpx; border-radius: 16rpx; border: 2rpx solid #f0f0f0; margin-bottom: 20rpx; }
+.poi-title { font-weight: 600; font-size: 30rpx; }
+.poi-addr { font-size: 24rpx; color:#666; margin-top:8rpx; }
+.poi-extra { font-size: 24rpx; color:#666; margin-top:12rpx; }
+
+/* 错误提示 */
+.toast { position: fixed; left: 50%; transform: translateX(-50%); top: 48rpx; background: rgba(0,0,0,0.8); padding: 16rpx 24rpx; border-radius: 16rpx; z-index: 2000; font-size: 26rpx; color: #fff; }

@@ -1,0 +1,95 @@
+<!-- planroute.wxml -->
+<view class="page">
+  <!-- 地图 -->
+  <map id="map"
+       longitude="{{center.longitude}}"
+       latitude="{{center.latitude}}"
+       scale="{{scale}}"
+       markers="{{markers}}"
+       polyline="{{polyline}}"
+       show-compass="true"
+       style="width: 100%; height: 100%; position: relative; left: 0rpx; top: 0rpx"
+       bindtap="onMapTap">
+  </map>
+
+  <!-- 用户画像 -->
+  <view class="topbar" style="left: 22rpx; top: 20rpx; width: 347rpx; display: flex; box-sizing: border-box">
+    <view>
+      <text class="text-dim">当前画像：</text>
+      <text class="chip" style="height: 58rpx; display: inline-flex; box-sizing: border-box">{{ userTagsDisplay }}</text>
+    </view>
+
+  </view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar" style="bottom: {{inputBottomPx}}px;">
+    <input class="input"
+           placeholder="{{poi_sequence.length ? '点击“继续对话”来修改路线' : '请输入您的用户需求'}}"
+           value="{{userInput}}"
+           bindinput="onInput"
+           confirm-type="send"
+           bindconfirm="onSend" />
+    <button class="btn" bindtap="onSend" disabled="{{loading}}" style="width: 220rpx; display: block; box-sizing: border-box; left: 0rpx; top: -2rpx; position: relative">
+      <text wx:if="{{!loading}}">{{ poi_sequence.length ? '继续对话' : '开始规划' }}</text>
+      <text wx:if="{{loading}}">处理中...</text>
+    </button>
+  </view>
+
+  <!-- 可拖拽底部面板 -->
+  <view class="bottom-panel {{panelVisible ? 'show' : ''}}"
+        style="height: {{panelVisible ? panelHeightPx : 0}}px;">
+
+    <view class="panel-header"
+          catchtouchstart="onDragStart"
+          catchtouchmove="onDragMove"
+          catchtouchend="onDragEnd">
+      <view class="panel-handle"></view>
+      <view class="route-header">
+        <text class="title">🗺️ 路线概览</text>
+
+      </view>
+    </view>
+
+    <scroll-view class="panel-content" scroll-y="true">
+      <!-- 约束卡片 -->
+      <view class="constraints-card" wx:if="{{constraints.time}}">
+        <text class="constraints-title">路线信息</text>
+        <view class="constraints-row">
+          <text>⏱ 时间：{{constraints.time}}</text>
+        </view> 
+        <view class="constraints-row">
+          <text>📏 距离：{{constraints.distance}}</text>
+        </view>
+        <view class="constraints-row">
+          <text>📌 类型：{{ userTagsDisplay }}</text>
+        </view>
+      </view>
+
+      <!-- 对话区 -->
+      <view class="chat-section" wx:if="{{conversation.length}}">
+        <block wx:for="{{conversation}}" wx:key="ts">
+          <view class="chat-row {{item.role === 'user' ? 'me' : 'assistant'}}">
+            <text class="bubble">{{item.content}}</text>
+          </view>
+        </block>
+      </view>
+
+      <!-- POI 列表 -->
+      <view class="poi-list">
+        <block wx:for="{{poi_sequence}}" wx:key="index">
+          <view class="poi-card" bindtap="focusOnMarker" data-index="{{index}}">
+            <view class="poi-title">{{index + 1}}. {{item.name}}</view>
+            <view class="poi-extra">📌 类型：{{item.type}}</view>
+            <view class="poi-extra">📝 推荐理由：{{item.reason}}</view>
+            <view class="poi-extra">⏱ 停留时间：{{item.time}}</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="toast" wx:if="{{errorMsg}}">
+    <text>⚠️ {{errorMsg}}</text>
+  </view>
+</view>

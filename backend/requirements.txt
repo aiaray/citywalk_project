@@ -1,0 +1,9 @@
+flask
+flask-cors
+numpy
+openai
+openpyxl
+pandas
+python-dotenv
+rapidfuzz
+requests

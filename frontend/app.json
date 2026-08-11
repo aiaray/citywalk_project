@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/planroute/planroute",
+    "pages/userportrait/userportrait",
+    "pages/setup/setup"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Citywalk 路线规划",
+    "navigationBarBackgroundColor": "#13227a",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#efefef"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/planroute/planroute",
+        "text": "路径规划",
+        "iconPath": "/images/tabs/location.png",
+        "selectedIconPath": "/images/tabs/location-active.png"
+      },
+      {
+        "pagePath": "pages/userportrait/userportrait",
+        "text": "用户画像",
+        "iconPath": "/images/tabs/mine.png",
+        "selectedIconPath": "/images/tabs/mine-active.png"
+      },
+      {
+        "pagePath": "pages/setup/setup",
+        "text": "设置",
+        "iconPath": "/images/tabs/setup.png",
+        "selectedIconPath": "/images/tabs/setup-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "colors": "/components/color/color"
+  }
+}
